@@ -14,7 +14,22 @@ return {
         filetypes = { "thrift" },
       },
       gopls = {},
-      marksman = {  -- markdown lsp
+      -- https://github.com/rvben/rumdl
+      -- markdown linter/formatter (install: `uv tool install rumdl`)
+      --
+      -- NOTE: rumdl advertises formatting, so nvim (0.11+) sets
+      -- formatexpr=v:lua.vim.lsp.formatexpr() on markdown buffers, which makes
+      -- `gq` ignore textwidth/formatoptions.  clearing it here (on_attach or an
+      -- LspAttach autocmd) does NOT stick: rumdl registers its formatting
+      -- capability dynamically after attach, and nvim's _set_defaults()
+      -- (runtime/lua/vim/lsp.lua, called from handlers.lua client/registerCapability)
+      -- re-sets formatexpr whenever it's empty.  the fix lives in
+      -- ftplugin/markdown.lua (formatexpr = "1"), see the comment there.
+      -- diagnose with: `:verbose set formatexpr?`
+      rumdl = {
+        cmd = { "rumdl", "server" },
+        filetypes = { "markdown" },
+        root_markers = { ".rumdl.toml", "rumdl.toml", "pyproject.toml", ".git" },
         on_attach = on_attach,
       },
       ty = {
@@ -71,6 +86,7 @@ return {
       -- passing config.capabilities to blink.cmp merges with the capabilities in
       -- `opts[server].capabilities, if it's been defined
       config.capabilities = require('blink.cmp').get_lsp_capabilities(config.capabilities)
+      vim.lsp.config(server, config)
       vim.lsp.enable(server)
     end
   end,

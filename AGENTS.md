@@ -41,7 +41,7 @@ Additional python deps are listed in `pyproject.toml`.
 - Completion is **blink.cmp**, not nvim-cmp.
 - LSP `on_attach` keymaps are in `lua/keybindings.lua:63-85` (returned as `on_attach`).
 - Python: `ruff` is the primary LSP. `basedpyright` is commented out.
-- Markdown: `marksman`.
+- Markdown: `rumdl` (lint + format). marksman was removed; in obsidian vaults, obsidian.nvim's built-in LSP handles links.
 - `thriftls` for thrift files.
 - `gopls` for Go.
 
@@ -49,7 +49,7 @@ Additional python deps are listed in `pyproject.toml`.
 
 - Python: **conform.nvim** auto-formats on `BufWritePre` using `ruff_fix` + `ruff_format` (`lua/plugins/conform.lua:52-58`).
 - Go: `go.nvim` runs `goimports` on `BufWritePre` (`lua/plugins/go.lua:13-22`).
-- Linting: **nvim-lint** configured for markdown (`markdownlint`), proto (`protolint`), yaml (`yamllint`). No lua linter/formatter is configured for the config itself.
+- Linting: **nvim-lint** configured for proto (`protolint`), yaml (`yamllint`). No lua linter/formatter is configured for the config itself.
 
 ## Key gotchas
 

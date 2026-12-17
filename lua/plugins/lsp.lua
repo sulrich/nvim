@@ -32,12 +32,6 @@ return {
         root_markers = { ".rumdl.toml", "rumdl.toml", "pyproject.toml", ".git" },
         on_attach = on_attach,
       },
-      -- rumdl = {
-      --   cmd = { "rumdl", "server" },
-      --   filetypes = { "markdown" },
-      --   root_markers = { ".rumdl.toml", "rumdl.toml", "pyproject.toml", ".git" },
-      --   on_attach = on_attach,
-      -- },
       ty = {
         on_attach = on_attach,
 

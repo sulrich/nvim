@@ -5,7 +5,6 @@ return {
     local lint = require("lint")
 
     lint.linters_by_ft = {
-      -- markdown = { 'rumdl', },
       proto = { 'protolint'},
       yaml = { 'yamllint'},
       -- yaml.ansible = { 'ansible_lint' },
